@@ -1,0 +1,7 @@
+// мылтық алу, прицел, ауытқу
+const {run}=require('./h');run(1,{m:0,storm:0},async(p,shot)=>{const r=await p.evaluate(()=>{const G=__G,p=G.player,I=G.ui.in,o=[];const vis=()=>document.getElementById('aimx').className;S(30);G.nextPack=999;G.packs=[];o.push(['before',vis()]);G.swap();return o});console.log(JSON.stringify(r));
+for(const [n,f] of [[6,'n1a'],[6,'n1b'],[8,'n1c'],[25,'n1d']])await shot(f+'.jpg',n);
+console.log(JSON.stringify(await p.evaluate(()=>{const G=__G,p=G.player,I=G.ui.in;const sp=()=>{const v=p.pos.clone();v.y+=1;v.project(G.cam);return +v.x.toFixed(2)};const o={x:document.getElementById('aimx').className,wp:p.weapon,heroX:sp()};const y0=G.camYaw,q0=G.camP;const D=[];for(let i=0;i<4;i++){I.keys.fire=0;I.fire=1;S(4);I.fire=0;S(20);D.push([+(G.camYaw-y0).toFixed(3),+(G.camP-q0).toFixed(3),p.mag.rifle])}o.D=D;return o})));await shot('n1e.jpg');
+console.log(JSON.stringify(await p.evaluate(()=>{const G=__G,p=G.player;G.swap();const s=[];for(let i=0;i<30;i++){S(1);s.push(G.back.rifle.visible?1:0)}return s.join('')})));
+console.log(JSON.stringify(await p.evaluate(()=>{const G=__G,p=G.player;G.nj=1;G.packN=1;G.li=1;G.nextPack=-1;S(2);const P=G.packs[0];const o={k:P?.kind,n:P?.m.length};P.m.forEach((w,i)=>{w.pos.set(p.pos.x+Math.sin(p.yaw+i*.1-.5)*16,0,p.pos.z+Math.cos(p.yaw+i*.1-.5)*16)});S(6);P.m[0].hit(60,1);S(10);o.f1=P.m.filter(w=>w.st==='flee').length;P.m[1].hit(60,1);S(20);o.f2=P.m.filter(w=>w.st==='flee'||!w.alive).length;return o})));await shot('n1f.jpg');
+})

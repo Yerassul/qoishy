@@ -1,0 +1,7 @@
+<!DOCTYPE html><body style="margin:0;background:#445"><canvas id=c width=1500 height=800></canvas><script type=module>
+import {THREE,shared} from './js/core.js'; import {Quad,Hero,buildItems} from './js/models.js';
+const r=new THREE.WebGLRenderer({canvas:c,preserveDrawingBuffer:true,antialias:true});r.setSize(1500,800);const s=new THREE.Scene();s.background=new THREE.Color(.1,.12,.25);
+s.add(new THREE.HemisphereLight(0x8899ff,0x443322,1.5));const d=new THREE.DirectionalLight(0xfff0dd,2.5);d.position.set(3,5,4);s.add(d);
+const cam=new THREE.PerspectiveCamera(30,1500/800,.1,100);const items=buildItems();
+window.V={THREE,s,cam,r,Quad,Hero,items,shared,clear(){for(const o of [...s.children])if(!o.isLight)s.remove(o)},shot(p,t){cam.position.set(...p);cam.lookAt(...t);r.render(s,cam)}};window.ready=1;
+</script>

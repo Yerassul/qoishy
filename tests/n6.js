@@ -1,0 +1,1 @@
+const {run}=require('./h');const M=+process.argv[2];run(M,{m:0,storm:0},async(p,shot)=>{await p.evaluate(()=>{const G=__G,r=G.world.roadPts[0],i=r.length*.5|0,q=r[i],n=r[i+3];G.time=700;tp(q[0],q[1],Math.atan2(n[0]-q[0],n[1]-q[1]));G.swap();S(50)});await shot(`n6${M}a.jpg`,2);await p.evaluate(()=>{__G.useItem('lamp')});await shot(`n6${M}b.jpg`,20)})

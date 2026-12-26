@@ -1,0 +1,3 @@
+const {chromium}=require('playwright-core');
+exports.open=async(url,vp={width:1500,height:800},o={})=>{const b=await chromium.launch({executablePath:'/usr/bin/google-chrome',args:['--use-angle=swiftshader','--use-gl=angle','--enable-unsafe-swiftshader','--ignore-gpu-blocklist']});const p=await b.newPage({viewport:vp,...o});p.on('console',m=>console.log('[c]',m.text().slice(0,900)));p.on('pageerror',e=>console.log('[e]',e.stack.slice(0,900)));await p.goto('http://localhost:8123/'+url);return {b,p}};
+exports.save=async(p,f,sel='canvas')=>{const d=await p.evaluate(s=>document.querySelector(s).toDataURL('image/jpeg',.85),sel);require('fs').writeFileSync(f,Buffer.from(d.split(',')[1],'base64'))};

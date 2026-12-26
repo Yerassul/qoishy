@@ -1,0 +1,8 @@
+const {open,save}=require('./b');(async()=>{const {b,p}=await open('viewer.html');await p.waitForFunction('window.ready',{timeout:60000});
+console.log(await p.evaluate(()=>{const o=[];window.L=[];let x=-3;for(const k of ['sheep','wolf','jackal','horse']){const t=performance.now();const q=new V.Quad(k);q.root.position.x=x;q.root.rotation.y=.9;x+=k=='jackal'?1.7:1.3;V.s.add(q.root);q.update(.016,0);L.push(q);o.push(k,performance.now()-t|0,q.rig.mesh.geometry.attributes.position.count)}
+const t=performance.now();const h=new V.Hero();window.H=h;h.root.position.x=x+.5;h.root.rotation.y=.5;h.item.add(V.items.rifle);h.update(.016,0);V.s.add(h.root);o.push('hero',performance.now()-t|0,h.rig.mesh.geometry.attributes.position.count);V.shot([.4,1.6,8],[.4,.95,0]);return o.join(' ')}));
+await save(p,'m1.jpg');
+await p.evaluate(()=>{V.clear();[[0,0],[.75,.8],[3.2,2.2]].forEach(([a,x],i)=>{const h=new V.Hero();h.item.add(V.items.rifle.clone());h.root.position.x=i*1.1-1.6;h.root.rotation.y=[2.6,1.2,1.4][i];for(let j=0;j<60+i*7;j++)h.update(.016,[0,1.6,6][i]);V.s.add(h.root)});const h=new V.Hero();h.item.add(V.items.shotgun);h.aim=1;h.root.position.x=1.8;h.root.rotation.y=.4;for(let j=0;j<60;j++)h.update(.016,0);V.s.add(h.root);V.shot([.1,1.3,5.6],[.1,.92,0])});await save(p,'m2.jpg');
+await p.evaluate(()=>{V.clear();H.root.position.set(0,0,0);H.root.rotation.y=.35;V.s.add(H.root);V.shot([0,1.7,1.6],[0,1.6,0])});await save(p,'m3.jpg');
+await p.evaluate(()=>{V.clear();L.forEach((q,i)=>{q.root.position.set(i*1.55-2.6,0,0);q.root.rotation.y=1.3;for(let j=0;j<70+i*5;j++)q.update(.016,[3,7,2,11][i]);V.s.add(q.root)});V.shot([0,1.4,7],[0,.9,0])});await save(p,'m4.jpg');
+await b.close()})()

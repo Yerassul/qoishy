@@ -1,0 +1,2 @@
+// қамшы тигендегі шаң, қой жақыннан: k7.js <map>
+const {run}=require('./h');const M=+process.argv[2];run(M,{m:0,storm:0},async(p,shot)=>{const r=await p.evaluate(()=>{const G=__G,P=G.player,s=G.sheep[0],y=G.camYaw;S(20);G.dog&&G.dog.pos.set(P.pos.x-20,0,P.pos.z);const a=y-.35;s.pos.set(P.pos.x+Math.sin(a)*3.2,0,P.pos.z+Math.cos(a)*3.2);P.yaw=y;S(1);let c=0,o=G.haze;G.haze=function(...z){c++;return o.apply(this,z)};G.whip();let i=0;while(!c&&i++<80)S(1);return[c,i]});console.log(M,r);for(const [k,n] of [['a',3],['b',7],['c',12]])await shot(`k7${M}${k}.jpg`,n)})

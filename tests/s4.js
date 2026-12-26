@@ -1,0 +1,6 @@
+const {go}=require('./sheet');const S=Math.PI/2;const drive=(sp)=>`(()=>{const a=G.tgt;a.update=(dt)=>{a.move(dt,Math.sin(a.yaw),Math.cos(a.yaw),${sp},3);a.place(dt,{graze:0})}})()`;(async()=>{const a=process.argv[2];
+if(a=='1')await go(0,0,[['shw',[S,3.4,.9,.5],`G.tgt=G.sheep[0];G.tgt.penned=false;G.tgt.pos.copy(P.pos);G.tgt.pos.x+=8;${drive(1.6)};run(40)`,3,4],['shr',[S,3.4,.9,.5],`${drive(5.5)};run(40)`,2,8]]);
+if(a=='2')await go(0,0,[['dgw',[S,3.4,.9,.5],`G.tgt=G.dog;G.dog.pos.copy(P.pos);G.dog.pos.x+=8;${drive(2)};run(40)`,3,4],['dgr',[S,3.4,.9,.5],`${drive(7.5)};run(40)`,2,8]]);
+if(a=='3')await go(0,0,[['wfr',[S,4,1,.6],`G.nextPack=-1;run(5);G.tgt=G.wolves[0];G.packs=[];G.tgt.pos.copy(P.pos);G.tgt.pos.x+=8;const w=G.tgt;w.alive=true;w.update=dt=>{w.move(dt,Math.sin(w.yaw),Math.cos(w.yaw),8.4,3,6);w.place(dt,{});return true};run(40)`,2,8],['wfw',[S,4,1,.6],`const w=G.tgt;w.update=dt=>{w.move(dt,Math.sin(w.yaw),Math.cos(w.yaw),2,3,6);w.m.crouch=.5;w.place(dt,{});return true};run(40)`,3,4]]);
+if(a=='4')await go(0,0,[['idf',[.5,3.4,1.4],'run(30)',10,4],['idb',[2.4,3.4,1.2],'',10,4],['fl',[-S,3.2,1.5,1.2],'G.equip("rifle",true);G.mv={x:0,y:0,aim:true};run(30);G.attack()',1,4]]);
+})()

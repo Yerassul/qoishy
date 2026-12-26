@@ -1,0 +1,1 @@
+const {run}=require('./h');const M=+process.argv[2];run(M,{m:0,storm:0},async(p,shot)=>{await p.evaluate(()=>{const G=__G,P=G.player,s=G.sheep[0];S(20);s.pos.set(P.pos.x+Math.sin(G.camYaw)*4,0,P.pos.z+Math.cos(G.camYaw)*4);P.yaw=G.camYaw;S(2);G.whip();S(12)});await shot(`k3${M}a.jpg`,1);await shot(`k3${M}b.jpg`,8)})

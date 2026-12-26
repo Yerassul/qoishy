@@ -1,0 +1,2 @@
+const http=require('http'),fs=require('fs'),p=require('path');const T={html:'text/html',js:'text/javascript',css:'text/css'};
+http.createServer((q,s)=>{const f=p.join('/home/user/qoishy',decodeURI(q.url.split('?')[0]).replace(/\/$/,'/index.html'));fs.readFile(f,(e,d)=>{if(e){s.writeHead(404);return s.end()}s.writeHead(200,{'content-type':T[f.split('.').pop()]||'application/octet-stream','cache-control':'no-store'});s.end(d)})}).listen(8123);

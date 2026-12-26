@@ -1,0 +1,17 @@
+const {open}=require('./b');(async()=>{const {b,p}=await open('index.html?test',{width:1066,height:600},{isMobile:true,hasTouch:true});await p.waitForFunction('window.ready',{timeout:240000});
+const shot=async f=>{await p.evaluate(()=>__G.render());await p.screenshot({path:f,type:'jpeg',quality:80})};
+console.log(await p.evaluate(async()=>{const G=__G;await G.begin(0,1);window.mv={x:0,y:0};G.ui.move=()=>mv;window.S=(n,f)=>{for(let i=0;i<n;i++){f&&f(i);G.step(.033)}};G.nextPack=1e9;S(60);return G.sheep.map(s=>s.fd|0).join(' ')+' out '+G.sheep.filter(s=>s.out).length}));await shot('v_a.jpg');
+// шабу
+console.log('gallop',await p.evaluate(()=>{const G=__G,o=[];mv.y=1;S(30);o.push(G.horse.sp.toFixed(1));for(let k=0;k<5;k++){G.spur();S(45);o.push(G.horse.sp.toFixed(1))}S(90);o.push('ұстап '+G.horse.sp.toFixed(1));mv.y=0;S(80);o.push('тоқта '+G.horse.sp.toFixed(1)+' tg'+G.horse.tg);return o.join(' ')}));
+console.log('dismount',await p.evaluate(()=>{const G=__G;G.mount(false);S(40);mv.y=1;S(90);const a=[G.horse.led,G.horse.pos.distanceTo(G.player.pos).toFixed(1)];mv.y=.6;S(40);return a.join()}));await shot('v_b.jpg');
+console.log('release',await p.evaluate(()=>{const G=__G;G.rein(false);const h=G.horse.pos.clone();mv.y=1;S(60);mv.y=0;return G.horse.led+' '+G.horse.pos.distanceTo(h).toFixed(1)}));
+// қамшы
+console.log('whip',await p.evaluate(()=>{const G=__G,P=G.player,s=G.sheep[0];s.pos.set(P.pos.x+Math.sin(P.yaw)*3,P.pos.y,P.pos.z+Math.cos(P.yaw)*3);G.whip();S(13);return s.state}));await shot('v_c.jpg');
+console.log('block',await p.evaluate(()=>{const G=__G,o=[];const hd=G.herd;G.mount(true);S(25);for(let t=0;t<6;t++){const h=G.horse;const s=G.sheep[1];const f=[Math.sin(h.yaw),Math.cos(h.yaw)];const k=t%2?6:9;s.pos.set(h.pos.x+f[1]*k,0,h.pos.z-f[0]*k);G.herd=()=>{};G.flT=1e9;G.flock={x:h.pos.x-f[1]*14,z:h.pos.z+f[0]*14,n:5};s.fd=20;s.out=true;s.rej=9;s.yaw=Math.atan2(-f[1],f[0]);s.sp=5.2;s.exc=0;s.bmT=0;let md=9,mn=9,b0=0;const ob=G.onBump;G.onBump=function(...a){b0++;ob.apply(G,a)};S(100,()=>{const dx=s.pos.x-h.pos.x,dz=s.pos.z-h.pos.z,u=Math.max(-.95,Math.min(.95,dx*f[0]+dz*f[1]));mn=Math.min(mn,Math.hypot(dx-f[0]*u,dz-f[1]*u))});G.onBump=ob;o.push('ең жақын '+mn.toFixed(2)+' соғыс '+b0)}G.herd=hd;G.flT=0;return o.join(' | ')}));
+// қалған қой
+console.log('rejoin',await p.evaluate(()=>{const G=__G,s=G.sheep[2],P=G.player,o=[];const F=G.flock;s.pos.set(F.x+40,0,F.z+10);s.sp=0;s.dt=0;s.exc=0;S(12);o.push('out '+s.out);P.pos.set(s.pos.x+6,0,s.pos.z+2);G.horse.pos.copy(P.pos);const d0=s.fd;S(260);o.push(d0.toFixed(0)+'→'+s.fd.toFixed(0)+' '+s.state);return o.join(' ')}));
+// ит
+console.log('dog',await p.evaluate(()=>{const G=__G,s=G.sheep[3],o=[];S(60);const F=G.flock;s.pos.set(F.x-55,0,F.z+20);S(15);const st=G.sheep.filter(q=>q.out).length;G.whistle();for(let q=0;q<4;q++){S(200);o.push(s.fd.toFixed(0)+(G.dog.job===s?'*':'')+s.state)}o.push('strays',st,'fd',s.fd.toFixed(0),s.out);return o.join(' ')}));
+// қасқыр: әркімге шабуыл санағы
+console.log('wolf',await p.evaluate(()=>{const G=__G,c={p:0,s:0,d:0};const A=G.hurt.bind(G);G.hurt=(d,w)=>{c.p++;G.player.hp=100};const D=G.dog.hurt.bind(G.dog);G.dog.hurt=(d,w)=>{c.d++;D(d,w)};G.sheep.forEach(s=>{const h=s.hit.bind(s);s.hit=(d,w)=>{c.s++;h(d,w)}});G.packN=2;G.nj=false;G.warned=1;G.pa=1;G.nextPack=-1;S(2000);G.hurt=A;return JSON.stringify(c)+' dog '+G.dog.hp.toFixed(0)+(G.dog.down?' құлады':'')+' sheep '+G.sheep.map(s=>s.hp|0).join(',')+' packs '+G.packs.length}));await shot('v_d.jpg');
+await b.close()})()

@@ -1,0 +1,2 @@
+// нақты цикл: мәзірден түймемен бастау, дыбыс, 25 с ойын
+const {open}=require('./b');(async()=>{const {b,p}=await open('index.html',{width:844,height:475},{hasTouch:true,isMobile:true});await p.waitForFunction('window.ready',{timeout:240000});await p.waitForTimeout(3000);await p.evaluate(()=>{});const L=await p.evaluate(()=>[...document.querySelectorAll('#menu button')].map(e=>e.id+':'+e.textContent.slice(0,20)));console.log(L);await b.close()})()

@@ -1,0 +1,1 @@
+const {run}=require('./h');run(3,{m:1,storm:0},async(p,shot)=>{await p.evaluate(()=>{const G=__G;S(20);G.useItem('lamp');S(20);const m=G.cone.material;m.fragmentShader=m.fragmentShader.replace('1.-u.y','1.-u.y*1.006');m.needsUpdate=true;G.camYaw=G.player.yaw+.5;S(25)});await shot('k2.jpg')})
