@@ -226,6 +226,12 @@ export class World {
     if (F.reed.length) this.inst.push(T('reed', G('reed', pr), null, mG, Math.round(150 * q), 0, 52, 52));
     this.lastV = new THREE.Vector3(1e9, 0, 0);
   }
+  // шайқас алаңындағы ағаштарды сиретеді; f жоқ болса, орманды қалпына келтіреді
+  clear(f) {
+    const F = this.floraL; if (!this.wood) { if (!f) return; this.wood = { F: { ...F }, C: new Map(this.cols) }; } else { Object.assign(F, this.wood.F); this.cols = new Map(this.wood.C); }
+    if (f) { for (const k of ['spruce', 'leaf', 'leafA', 'leafB']) F[k] = F[k].filter(o => !f(o[0], o[2])); for (const [k, l] of this.cols) if (l.some(c => c.tree && f(c.x, c.z))) this.cols.set(k, l.filter(c => !(c.tree && f(c.x, c.z)))); } else this.wood = null;
+    this.vm = null; this.lastV.set(1e9, 0, 0);
+  }
   hash(i) { return hash2(i, 77); }
   // орны бір рет есептеледі; камера артындағы ағаш салынбайды
   veg(x, z, yaw) {

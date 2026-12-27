@@ -117,13 +117,14 @@ def bear(k, fur, S):
     qeyes(.075, .99, .905, .019, 0x4a2a12, 0x1a0f0a, (.45, .1, .85), 0x3a2417, pup=.45, irs=.95)(k); fur(620, lambda p, m: p[1] > .3 and p[2] < .85, lambda p: (0, -.7, -1), .12, .03, .28); claws(k, .21, (.3, -.44), .08, hx(0x0f0c0a))
 def hare(k, fur, S):
     qeyes(.06, .5, .4, .0185, 0x5a3414, 0x1a0f0a, (.85, .15, .4), 0x8d7a66, pup=.5, irs=1.0)(k); fur(150, lambda p, m: p[1] > .14 and p[2] < .3, back, .05, .015, .3)
+SK = dict(aibek=0xd79a70, aru=0xe2ab84, ata=0xc98d66, mergen=0xc88a60, dauren=0xd19265, zere=0xe0ab86, tolegen=0xc78a5e, qairat=0xc48558)
 def hero(id):
     def f(k, fur, S):
-        g = id == 'aru'; sk = [hx(0xd79a70), hx(0xe2ab84), hx(0xc98d66), hx(0xc88a60)][('aibek', 'aru', 'ata', 'mergen').index(id)]; r = .0235 if g else .0215
-        for s in (1, -1): eye(k, (.041 * s, 1.671, .0855), (.2 * s, -.02, 1), r, hx({'aibek': 0x5a3416, 'aru': 0x6a3c18, 'ata': 0x4a3a2a, 'mergen': 0x3f4a3a}[id]), (.82, .8, .8), mul(sk, .86), up=.05 if id != 'ata' else .2, la=.8 if g else .9, lash=(.012, .008, .008), pup=.3, irs=.6)
+        g = id in ('aru', 'zere'); sk = hx(SK[id]); r = .0235 if g else .0215
+        for s in (1, -1): eye(k, (.041 * s, 1.671, .0855), (.2 * s, -.02, 1), r, hx({'aibek': 0x5a3416, 'aru': 0x6a3c18, 'ata': 0x4a3a2a, 'mergen': 0x3f4a3a, 'dauren': 0x4a2c14, 'zere': 0x5a3a1c, 'tolegen': 0x40301c, 'qairat': 0x3a2412}[id]), (.82, .8, .8), mul(sk, .86), up=.05 if id != 'ata' else .2, la=.8 if g else .9, lash=(.012, .008, .008), pup=.3, irs=.6)
         fc = lambda c: c[0] + c[1] + c[2]
         # жүн шеттері: жаға, етек, жең, бөрік
-        edge = lambda p, m: (abs(p[1] - .62) < .05 or abs(p[1] - 1.475) < .06 and .1 < math.hypot(p[0], p[2]) < .168 or (p[1] > 1.715 and p[1] < 1.82 and id != 'ata') or (abs(abs(p[0]) - .49) < .03 and 1.04 < p[1] < 1.13) or (id == 'mergen' and 1.53 < p[1] < 1.78 and (abs(p[0]) > .11 or p[2] < -.07))) and m[1] > -.8
+        edge = lambda p, m: (abs(p[1] - .62) < .05 or abs(p[1] - 1.475) < .06 and .1 < math.hypot(p[0], p[2]) < .168 or (p[1] > 1.715 and p[1] < 1.82 and id not in ('ata', 'zere', 'qairat')) or (abs(abs(p[0]) - .49) < .03 and 1.04 < p[1] < 1.13) or (id in ('mergen', 'tolegen') and 1.53 < p[1] < 1.78 and (abs(p[0]) > .11 or p[2] < -.07))) and m[1] > -.8
         fur(620, edge, lambda p: (p.x, -.8, p.z), .034, .0085, .55, 1.3, .8)
         if id in ('aru', 'ata'):  # етек пен кеудедегі қошқар мүйіз ою: бетке жапсырылған жіп
             gold = hx(0xe0b04a); T = [f for f in k.F[:base_n[0]] if len(f) == 3]; bv = bvhtree.BVHTree.FromPolygons([tuple(v) for v in k.V], T)
@@ -145,6 +146,6 @@ def hero(id):
     return f
 if __name__ == '__main__':
     J = {'sheep': (1700, sheep, E(skip_eye=near(.066, .905, .635, .03), aod=.18, low=.24)), 'horse': (7600, horse, E(skip_eye=near(.092, 1.935, 1.02, .04), aod=.35)), 'dog': (4600, dog, E(skip_eye=near(.063, 1.05, .675, .028), aod=.25)), 'wolf': (4600, wolf, E(skip_eye=near(.052, 1.025, .685, .028), aod=.25)), 'jackal': (2700, jackal, E(low=.4, skip_eye=near(.052, 1.025, .685, .028), aod=.25)), 'bear': (6000, bear, E(skip_eye=near(.075, .99, .905, .03), aod=.4)), 'hare': (1500, hare, E(skip_eye=near(.06, .5, .4, .03), aod=.1))}
-    for h in ('aibek', 'aru', 'ata', 'mergen'): J['h_' + h] = (13500, hero(h), E(skip_eye=near(.041, 1.672, .09, .03), aod=.12, ao=.5, fine=lambda c, e: 3.2 if c[1] > 1.5 and max(e) < .4 else 1.6 if max(e) < .2 else 1))
+    for h in SK: J['h_' + h] = (13500, hero(h), E(skip_eye=near(.041, 1.672, .09, .03), aod=.12, ao=.5, fine=lambda c, e: 3.2 if c[1] > 1.5 and max(e) < .4 else 1.6 if max(e) < .2 else 1))
     for n in sys.argv[1].split(','):
         t, f, o = J[n]; ob = go(n, t, f, **o)

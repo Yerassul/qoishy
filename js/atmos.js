@@ -16,7 +16,7 @@ export class Atmos {
   }
   setWorld(w) { this.w = w; this.kind = w.L.storm; this.on = 0; this.storm = 0; this.shootT = 12; this.plan(.6); }
   // боран кездейсоқ: қысқасы бір минуттай, ұзағы төрт минутқа дейін. Жиілігі ережеден
-  plan(k = 1) { const f = this.G.cfg?.storm ?? 2; if (this.on) { this.long = Math.random() < .42; this.stT = this.long ? 150 + Math.random() * 110 : 60 + Math.random() * 40; } else this.stT = f ? [0, 300, 170, 85][f] * (1 + Math.random() * .6) * k : 1e9; }
+  plan(k = 1) { const f = this.G.arena ? 0 : this.G.cfg?.storm ?? 2; if (this.on) { this.long = Math.random() < .42; this.stT = this.long ? 150 + Math.random() * 110 : 60 + Math.random() * 40; } else this.stT = f ? [0, 300, 170, 85][f] * (1 + Math.random() * .6) * k : 1e9; }
   dumpStorm() { return [this.on ? 1 : 0, Math.round(this.stT), Math.round(this.storm * 100) / 100]; }
   setStorm(s) { this.on = s[0]; this.stT = s[1]; this.storm = s[2]; }
   update(dt, T, G) {
