@@ -325,6 +325,9 @@ export class Hero {
       if (u > .01) { this.wd(td, 0, Math.sin(this.pitch), Math.cos(this.pitch)).normalize(); _d.set(.19, .1, .0).addScaledVector(td, .43); tl.lerp(_d, u); pl.lerp(_c.set(.5, -1, -.1), u); _c.copy(_d).addScaledVector(td, -(.15 + dr * .4)); tr.lerp(_c, u); pr.lerp(_d2.set(-1, .15, -.5), u); if (nk > 0) tr.lerp(_c.set(-.2, .27, -.17), nk); kk = Math.max(kk, .6 + .4 * u); }
     }
     if (D) { tr.set(-.5, -.1, .05); tl.set(.5, 0, .05); }
+    if (this.nap && D) { /* ұйқы: қолы кеудеде, басы бір жағына қисайған */ tr.set(-.07, -.14, .2); tl.set(.07, -.18, .2); pr.set(-1, -.6, -.2); pl.set(1, -.6, -.2); this.rig.bones[3].rotation.z += .42 * D; }
+    if (this.hug) { tr.set(-.11, -.13, .31); tl.set(.11, -.13, .31); pr.set(-1, -.5, -.2); pl.set(1, -.5, -.2); kk = .6; }
+    if (this.hold) { /* иықтағы қойдың аяғынан ұстайды */ tr.set(-.2, .06, .2); tl.set(.2, .06, .2); pr.set(-1, -.7, .1); pl.set(1, -.7, .1); kk = .7; }
     R.lerp(tr, kk); L.lerp(tl, long ? Math.max(kk, .5) : kk); this.arm(7, R, pr); this.arm(4, L, pl);
     if (bow) { const u = this.bu; this.wd(_a, 0, Math.sin(this.pitch), Math.cos(this.pitch)); this.wd(_b, .12, -.35, 1).normalize(); const f = _b.lerp(_a, u).normalize(); P.copy(L).addScaledVector(f, .02); d.copy(f); this.item.position.copy(P); _m.lookAt(f, _c.set(0, 0, 0), _d.set(0, 1, 0)); this.item.quaternion.setFromRotationMatrix(_m); this.item.rotateZ(lerp(.55, .06, u)); this.string?.(this.draw || 0, u, (this.nock || 0) > 0); }
     // оң қолдағы зат бағыты
