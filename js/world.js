@@ -61,7 +61,18 @@ export class World {
       return env(lo.map((v, i) => { v = (v + hi[i]) / 2; return this.riverY && this.wd(p[i][0], p[i][1]) < 18 ? Math.max(v, this.nearRiverY(p[i][0], p[i][1]) + (L.ice ? .3 : 1.1)) : v; }), 1);
     });
     { const I = []; for (let j = 1; j < N; j++) for (let k = 1; k < N; k++) { const i = j * n + k; if (rd[i] < 7 && wd[i] > 18) I.push(i); } const t = new Float32Array(I.length); for (let q = 0; q < 14; q++) { I.forEach((i, c) => t[c] = (h[i] * 2 + h[i - 1] + h[i + 1] + h[i - n] + h[i + n]) / 6); I.forEach((i, c) => h[i] = t[c]); } }
-    this.home.y = at(this.home.x, this.home.z); this.start.y = at(this.start.x, this.start.z);
+    this.unpit(); this.home.y = at(this.home.x, this.home.z); this.start.y = at(this.start.x, this.start.z);
+  }
+  // шұңқыр: құлап түскен мал өрмелеп шыға алмайтын ойпаң. Одан үйге жол жоқ төбелер ғана көтеріліп, беткейі жатық болады (жардың өзі өзгермейді)
+  unpit() {
+    const { N, cell, h, H } = this, n = N + 1, S = .46, F = .36, lo = Math.ceil(H * .1 / cell), hi = N - lo, main = new Uint8Array(n * n), g = new Float32Array(n * n).fill(Infinity);
+    const NB = [1, -1, n, -n, n + 1, -n - 1, n - 1, 1 - n], D = [1, 1, 1, 1, 1.414, 1.414, 1.414, 1.414].map(v => v * cell), inn = i => { const k = i % n, j = (i - k) / n; return k >= lo && k <= hi && j >= lo && j <= hi; };
+    const q = [Math.round((this.home.z + H) / cell) * n + Math.round((this.home.x + H) / cell)]; main[q[0]] = 1;
+    while (q.length) { const u = q.pop(); for (let d = 0; d < 8; d++) { const v = u + NB[d]; if (!main[v] && h[u] - h[v] <= S * D[d] && h[v] - h[u] <= .62 * D[d] && inn(v)) { main[v] = 1; q.push(v); } } }
+    // main: үйге жаяу жетуге болатын төбелер (өрге 46%, ылдиға 62%-тен тік емес). Қалғаны шұңқыр: шығатын жатық жол жасалады
+    let cur = []; for (let i = 0; i < n * n; i++) if (main[i] && (!main[i + 1] || !main[i - 1] || !main[i + n] || !main[i - n])) { g[i] = h[i]; cur.push(i); }
+    while (cur.length) { const next = []; for (const u of cur) for (let d = 0; d < 8; d++) { const v = u + NB[d]; if (main[v] || !inn(v)) continue; const c = Math.max(h[v], g[u] - F * D[d]); if (c < g[v] - .02) { g[v] = c; next.push(v); } } cur = next; }
+    let m = 0; for (let i = 0; i < n * n; i++) if (!main[i] && g[i] < Infinity && g[i] > h[i] + .02) { h[i] = g[i]; m++; } this.filled = m;
   }
   // тік жерлерді жатықтау: сирек қалдырылған жарқабақтардан басқа беткей M еңістен аспайды
   soften(M) {

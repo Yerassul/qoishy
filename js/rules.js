@@ -26,9 +26,9 @@ export const RULES = [
 export const rulesOf = m => RULES.filter(r => !r.md || r.md.includes(m));
 // қару: ойынға бір ғана мылтық не садақ алынады. inv: оқ түрі, n: қосалқы оқ, cap: шегі, box: табылған қорапта қанша
 export const WPN = {
-  bow: { name: 'Садақ', sub: 'Дыбыссыз. Жебені қайта жинап аласың', bow: 1, dmg: 62, range: 75, cd: .55, inv: 'arrow', n: 30, cap: 45, box: 7, mag: 0, rate: [3, 2, 5] },
-  rifle: { name: 'Мылтық', sub: 'Бес оқты, жылдам, орта қашықтыққа', dmg: 52, mag: 5, re: 2.1, cd: .85, range: 130, inv: 'ammo', n: 25, cap: 45, box: 9, mz: .92, rate: [3, 4, 3] },
-  sniper: { name: 'Снайпер', sub: 'Дүрбілі, алысқа дәл, бірақ баяу әрі оғы аз', dmg: 96, mag: 3, re: 2.9, cd: 1.5, range: 280, inv: 'snip', n: 15, cap: 28, box: 5, mz: 1.15, scope: 1, rate: [5, 1, 1], price: 30 }
+  bow: { name: 'Садақ', sub: 'Дыбыссыз. Жебені қайта жинап аласың', bow: 1, dmg: 62, range: 75, cd: .55, inv: 'arrow', n: 45, cap: 68, box: 11, mag: 0, rate: [3, 2, 5] },
+  rifle: { name: 'Мылтық', sub: 'Бес оқты, жылдам, орта қашықтыққа', dmg: 52, mag: 5, re: 2.1, cd: .85, range: 130, inv: 'ammo', n: 40, cap: 70, box: 15, mz: .92, rate: [3, 4, 3] },
+  sniper: { name: 'Снайпер', sub: 'Дүрбілі, алысқа дәл, бірақ баяу әрі оғы аз', dmg: 96, mag: 3, re: 2.9, cd: 1.5, range: 280, inv: 'snip', n: 24, cap: 42, box: 9, mz: 1.15, scope: 1, rate: [5, 1, 1], price: 30 }
 };
 // пышақ: қасында жау болса шабады, алыста болса сюрикендей лақтырылады; жерден қайта жинап алынады
 export const KNIFE = { n: 4, cap: 6, dmg: 55, v: 30, range: 28 };

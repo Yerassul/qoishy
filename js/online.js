@@ -117,6 +117,7 @@ export class Online {
       case 'meat': if (G.dog && !(G.dog.food > 0)) G.dog.feed(); break;
       case 'hheal': if (G.horse) { G.horse.down = 0; G.horse.hp = Math.max(60, G.horse.hp); } break;
       case 'gate': this.rec(0); this.rec(1); G.finish(); break;
+      case 'give': this.rec(0); if (m.to === 0) G.receive(m.k, m.n, M.name); else if (this.mates.has(m.to)) this.to(m.to, { t: 'gift', k: m.k, n: m.n, from: M.name }); break;
       case 'flare': G.flare = { x: m.x, y: m.y, z: m.z, t: 10.4, vy: 17 }; G.audio.play('flare', M.pos); G.map.reveal(m.x, m.z, 95); break;
       case 'loot': { const l = G.lootM[m.i]; if (l && !l.it.got) { l.it.got = true; l.m.visible = false; } break; }
       case 'help': if (m.pid === 0) { if (G.player.dead) this.up(m.k); } else this.mates.get(m.pid)?.rise(m.k); break;
@@ -130,6 +131,8 @@ export class Online {
     const G = this.G, q = this.players.get(pid); if (!q) return; this.players.delete(pid); if (this.rider === pid) this.rider = null; if (this.pas === pid) this.pas = null; if (this.owner === pid) this.owner = 0;
     if (this.on) { for (const s of G.sheep) if (s.sh === pid + 1) { s.sh = 0; s.carried = false; s.m.root.scale.setScalar(1); } this.sync(); G.toast(`${q.name} ойыннан шықты`, 'bad'); } this.roster(); this.ui?.draw();
   }
+  // зат беру: қонақ иесі арқылы жібереді
+  give(to, k, n) { if (this.guest) this.act('give', { to, k, n }); else this.to(to, { t: 'gift', k, n, from: this.G.hro.name }); }
   seatAsk(to) { if (this.pas != null) return; if (to === 0) this.G.sitBack(); else this.to(to, { t: 'sit' }); }
   // тізгіндегі ойыншыға: қасындағыны артына мінгізу не түсіру
   seatActions(A) {
@@ -148,6 +151,7 @@ export class Online {
     if (m.t === 's') return this.apply(m);
     if (m.t === 'hurt') { G.hurt(m.d); G.audio.play('bump', G.player.pos, .8); return; }
     if (m.t === 'rise') { if (G.player.dead) this.up(m.k); return; }
+    if (m.t === 'gift') return G.receive(m.k, m.n, m.from);
     if (m.t === 'sit') return G.sitBack();
     if (m.t === 'unsit') { if (G.player.mounted) G.mount(false); return; }
     if (m.t === 'shot') { const M = this.mates.get(m.pid); if (M) this.shotFx(M, m.k); return; }
